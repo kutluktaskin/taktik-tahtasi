@@ -1,5 +1,7 @@
 # Taktik Tahtası
 
+**Canlı bağlantı: [https://taktik-tahtasi.netlify.app](https://taktik-tahtasi.netlify.app)**
+
 Futbol taktiklerini sahada kuran, adlandırıp kaydeden ve iki taktiği ölçülerle karşılaştıran küçük bir web uygulaması. Yapay zeka destekli web geliştirme dersi proje ödevi için hazırlandı.
 
 Hazırlayan: Kutluk Hakan Taşkın
