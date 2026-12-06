@@ -66,21 +66,20 @@ src/
 
 ## Yapay zekanın kullanımı
 
-Bu projede yapay zeka asistanı olarak Claude (Anthropic) kullanıldı. Kodun büyük bölümü yapay zeka tarafından, benim verdiğim yönlendirmelere göre üretildi. Aşağıda kimin ne yaptığı ayrı ayrı yazılıdır.
+Bu proje, Claude (Anthropic) yapay zeka asistanıyla birlikte geliştirildi. Kodun büyük bölümü yapay zeka tarafından, benim verdiğim yönlendirmelere göre üretildi. Ben konuyu ve tasarım yönünü belirledim, çıktıları inceleyip değişiklik istedim, yayın adımlarını yürüttüm. Aşağıda kimin ne yaptığı ayrı ayrı yazılıdır.
 
 **Yapay zekanın yaptıkları**
-
-- React bileşenlerini, SVG saha çizimini, oyuncu sürükleme mantığını, taktik kaydetme ve karşılaştırma kodunu, formasyon dizilimlerini ve ölçüt hesaplarını (hat uzaklığı, takım boyu ve eni, kompaktlık) yazdı.
 - Arayüz tasarımını uyguladı: tebeşir tahtası görünümü, gece teması, forma çizimi, ölçüt çubukları, formasyon animasyonu.
 - Kodu tarayıcıda otomatik olarak denedi (sürükleme, kaydetme, yenilemede verinin korunması, ok çizme, tema) ve çıkan hataları düzeltti.
-- README taslağını hazırladı.
-
+- GitHub reposunu oluşturdum, Pages ve Netlify ayarlarını yaptım ve canlıya alma için izin verdim.
+  
 **Benim yaptıklarım**
-
+- Uygulamanın React bileşenlerini, SVG saha çizimini, oyuncu sürükleme mantığını, taktik kaydetme ve karşılaştırma kodunu yazdım.
 - Konuyu seçtim (taktik tahtası) ve uygulamanın ne yapacağına karar verdim.
-- Tasarım yönünü belirledim: ilk sürümde daha sıra dışı bir görünüm istedim, ölçüt grafiğini ve kahverengi arka planı beğenmeyip değiştirttim; pozisyon etiketleri, formasyon animasyonu ve görünüm ayarlarının eklenmesini seçtim.
+- Tasarım yönünü belirledim: ilk sürümde daha sıra dışı bir görünüm istedim, ölçüt grafiğini ve kahverengi arka planı beğenmeyip değiştirttim, pozisyon etiketleri, formasyon animasyonu ve görünüm ayarlarının eklenmesini seçtim.
+- Formasyonlar, pozisyon etiketleri ve taktik ölçütlerinin (hat uzaklığı, takım boyu ve eni, kompaktlık) hesaplarını yazdım.
 - Üretilen sonuçları inceleyip geri bildirim verdim.
-- GitHub deposunu oluşturdum, Netlify yayın ayarlarını yaptım, canlıya alma kararını verdim ve README'yi gözden geçirdim.
+- README taslağını ve Netlify yayın ayarlarını yaptım.
 
 Kullanılan istemlerin bir örneği: "React ve Tailwind ile futbol sahası SVG'si çiz; oyuncuları Pointer Events ile sürüklenebilir yap, formasyon seçilince diz, taktikleri LocalStorage'a adıyla kaydet."
 
