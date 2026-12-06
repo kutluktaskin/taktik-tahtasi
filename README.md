@@ -45,10 +45,10 @@ npm run lint
 
 ## Yayınlama
 
-`npm run build` sonrası oluşan `dist/` klasörü Netlify, Vercel ya da GitHub Pages'e yüklenebilir.
+`npm run build` sonrası oluşan `dist/` klasörü Netlify, Vercel ya da GitHub Pages'e yüklenebilir. Bu proje Netlify üzerinde GitHub reposundan otomatik yayınlanır; `main` dalına her push yeni sürüm üretir.
 Netlify için: Build command `npm run build`, Publish directory `dist`.
 
-Canlı bağlantı: (yayınlandıktan sonra buraya eklenecek)
+Canlı bağlantı: https://taktik-tahtasi.netlify.app
 
 ## Proje yapısı
 
