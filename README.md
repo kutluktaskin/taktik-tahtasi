@@ -1,0 +1,79 @@
+# Taktik Tahtası
+
+Futbol taktiklerini sahada kuran, adlandırıp kaydeden ve iki taktiği ölçülerle karşılaştıran küçük bir web uygulaması. Yapay zeka destekli web geliştirme dersi proje ödevi için hazırlandı.
+
+Hazırlayan: Kutluk Hakan Taşkın
+
+![Tahta](docs/ekran-goruntusu.png)
+
+![Karşılaştırma](docs/karsilastirma.png)
+
+## Ne yapar
+
+- 68 x 105 m ölçülerinde saha çizer; 11 oyuncu fare, parmak ya da klavye (ok tuşları, Shift ile 5 birim) ile sürüklenir.
+- Yedi hazır formasyon: 4-4-2, 4-3-3, 4-2-3-1, 4-1-4-1, 3-5-2, 3-4-3, 5-3-2. Formasyon değişince oyuncular yeniden dizilir, numara ve adlar korunur.
+- Her oyuncunun yanında pozisyon etiketi görünür (KL, SLB, STP, SĞB, DOS, OS, OOS, SLK, SĞK, FV); formasyona göre otomatik atanır, kapatılabilir.
+- Görünüm: gündüz ve gece teması (ilk açılışta sistem ayarı), oyuncu şekli (forma ya da daire) ve forma rengi. Seçimler LocalStorage'da saklanır. Formasyon başlığı değişince rakamlar kayarak yenilenir.
+- Oyunculara numara ve ad verilir; taktiğe ad ve kısa not yazılır.
+- "Ok çiz" ile sahada boş bir yerden sürükleyerek koşu ve pres yönü okları çizilir; son ok silinir ya da hepsi temizlenir. Oklar taktikle birlikte kaydedilir.
+- Taktikler adıyla kaydedilir, açılır, güncellenir ve silinir. Veriler LocalStorage'da durur; sayfa yenilense de kalır. Sunucu ya da hesap yoktur.
+- Karşılaştır sekmesi iki taktiği aynı sahada üst üste ya da yan yana gösterir; yan yana görünümde oklar, formasyon, ok sayısı ve not da görünür. Savunma, orta saha ve hücum hattının kaleden uzaklığı, takım boyu, eni ve kompaktlık metre cinsinden hesaplanır. İki taktik aynı formasyondaysa oyuncuların yer değiştirmesi de gösterilir.
+- İlk açılışta iki hazır kayıt ("Alçak blok", "Yüksek pres") bulunur; silinebilir.
+
+## Ölçütler nasıl hesaplanır
+
+Kaleci hariç tüm hesaplar saha oyuncuları üzerindendir. Hat uzaklığı, o roldeki oyuncuların kendi kale çizgisine ortalama uzaklığıdır. Takım boyu en önde ve en arkadaki oyuncu arasındaki, eni en soldaki ve en sağdaki oyuncu arasındaki mesafedir. Kompaktlık, oyuncuların kendi ağırlık merkezlerine ortalama uzaklığıdır (küçük değer daha sıkışık dizilim demektir). Bunlar tahtadaki konumlardan çıkan geometrik ölçülerdir; gerçek maç verisi içermez.
+
+## Kullanılan teknolojiler
+
+- React 19 (Vite ile)
+- Tailwind CSS 4
+- SVG ile saha çizimi, Pointer Events ile sürükleme
+- LocalStorage (kütüphane yok)
+
+## Kurulum
+
+Node.js 18 ya da üstü gerekir.
+
+```bash
+npm install
+npm run dev            # geliştirme sunucusu
+npm run build          # dist/ klasörüne yayın derlemesi
+npm run build:single   # tek dosyalık derleme (dist-single/index.html)
+npm run lint
+```
+
+## Yayınlama
+
+`npm run build` sonrası oluşan `dist/` klasörü Netlify, Vercel ya da GitHub Pages'e yüklenebilir.
+Netlify için: Build command `npm run build`, Publish directory `dist`.
+
+Canlı bağlantı: (yayınlandıktan sonra buraya eklenecek)
+
+## Proje yapısı
+
+```
+src/
+  App.jsx                  durum, kaydetme/açma/silme, ok çizimi ve sayfa düzeni
+  useLocalStorage.js       LocalStorage kancası
+  veri.js                  formasyonlar, dizilim, ölçütler, hazır kayıtlar
+  components/
+    Saha.jsx               SVG saha, sürüklenebilir oyuncular, oklar, forma çizimi
+    Karsilastir.jsx        iki taktiğin karşılaştırması ve ölçüt tablosu
+```
+
+## Yapay zekanın kullanımı
+
+Bu projede yapay zeka asistanı olarak Claude kullanıldı.
+
+- **Planlama:** Konu seçimi (taktik tahtası), ekranlar (Tahta, Karşılaştır), veri modeli (taktik: ad, formasyon, not, 11 oyuncu; oyuncu: numara, ad, rol, x, y) ve hangi ölçütlerin hesaplanacağı yapay zeka ile birlikte planlandı.
+- **Kod üretimi:** Bileşenler istemlerle üretildi. Örnek istem: "React ve Tailwind ile futbol sahası SVG'si çiz; oyuncuları Pointer Events ile sürüklenebilir yap, formasyon seçilince diz, taktikleri LocalStorage'a adıyla kaydet."
+- **Hata ayıklama ve test:** Üretilen kod tarayıcıda otomatik denendi: sürükleme, klavyeyle oynatma, ok çizme (çok kısa sürüklemenin ok sayılmaması, çizim modunda oyuncunun yine taşınabilmesi, okların kayıtla birlikte yenilemeden sonra korunması), adsız kaydı reddetme, formasyon değişince diziliş, kaydetme, sayfa yenilemede verinin korunması, silme ve karşılaştırma tablosu. Karşılaştırmada, farklı formasyonlarda oyuncu eşleştirmesinin anlamsız olduğu görüldü ve bu durumda yer değiştirme hesabı kapatıldı.
+- **Dokümantasyon:** Bu README yapay zeka ile taslaklandı, sonra gözden geçirildi.
+
+## Bilinen sınırlar
+
+- Veri yalnızca kullanılan tarayıcıda durur; başka cihazla paylaşılmaz.
+- Rakip takım yok; üst üste görünümde oklar gösterilmez (yan yana görünümde gösterilir).
+- Pozisyon etiketleri formasyona göre atanır; oyuncu sahada başka bir yere taşınsa da etiketi değişmez.
+- Dokunmatik ekranda saha üzerinde kaydırma kapalıdır (sürükleme için); sayfa saha dışından kaydırılır.
