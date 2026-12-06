@@ -66,12 +66,23 @@ src/
 
 ## Yapay zekanın kullanımı
 
-Bu projede yapay zeka asistanı olarak Claude kullanıldı.
+Bu proje, Claude (Anthropic) yapay zeka asistanıyla birlikte geliştirildi. Kodun büyük bölümü yapay zeka tarafından, benim verdiğim yönlendirmelere göre üretildi. Ben konuyu ve tasarım yönünü belirledim, çıktıları inceleyip değişiklik istedim, yayın adımlarını yürüttüm. Aşağıda kimin ne yaptığı ayrı ayrı yazılıdır.
 
-- **Planlama:** Konu seçimi (taktik tahtası), ekranlar (Tahta, Karşılaştır), veri modeli (taktik: ad, formasyon, not, 11 oyuncu; oyuncu: numara, ad, rol, x, y) ve hangi ölçütlerin hesaplanacağı yapay zeka ile birlikte planlandı.
-- **Kod üretimi:** Bileşenler istemlerle üretildi. Örnek istem: "React ve Tailwind ile futbol sahası SVG'si çiz; oyuncuları Pointer Events ile sürüklenebilir yap, formasyon seçilince diz, taktikleri LocalStorage'a adıyla kaydet."
-- **Hata ayıklama ve test:** Üretilen kod tarayıcıda otomatik denendi: sürükleme, klavyeyle oynatma, ok çizme (çok kısa sürüklemenin ok sayılmaması, çizim modunda oyuncunun yine taşınabilmesi, okların kayıtla birlikte yenilemeden sonra korunması), adsız kaydı reddetme, formasyon değişince diziliş, kaydetme, sayfa yenilemede verinin korunması, silme ve karşılaştırma tablosu. Karşılaştırmada, farklı formasyonlarda oyuncu eşleştirmesinin anlamsız olduğu görüldü ve bu durumda yer değiştirme hesabı kapatıldı.
-- **Dokümantasyon:** Bu README yapay zeka ile taslaklandı, sonra gözden geçirildi.
+**Yapay zekanın yaptıkları**
+- Uygulamanın React bileşenlerini, SVG saha çizimini, oyuncu sürükleme mantığını, taktik kaydetme ve karşılaştırma kodunu yazdı.
+- Formasyonlar, pozisyon etiketleri ve taktik ölçütlerinin (hat uzaklığı, takım boyu ve eni, kompaktlık) hesaplarını yazdı.
+- Arayüz tasarımını uyguladı: tebeşir tahtası görünümü, gece teması, forma çizimi, ölçüt çubukları, formasyon animasyonu.
+- Kodu tarayıcıda otomatik olarak denedi (sürükleme, kaydetme, yenilemede verinin korunması, ok çizme, tema) ve çıkan hataları düzeltti.
+- README taslağını yazdı, git commit geçmişini hazırladı ve Netlify yayın ayarlarını tarayıcıdan yaptı.
+
+**Benim yaptıklarım**
+- Konuyu seçtim (taktik tahtası) ve uygulamanın ne yapacağına karar verdim.
+- Tasarım yönünü belirledim: ilk sürümde daha sıra dışı bir görünüm istedim, ölçüt grafiğini ve kahverengi arka planı beğenmeyip değiştirttim, pozisyon etiketleri, formasyon animasyonu ve görünüm ayarlarının eklenmesini seçtim.
+- Üretilen sonuçları inceleyip geri bildirim verdim.
+- GitHub reposunu oluşturdum, Pages ve Netlify ayarlarını yaptım ve canlıya alma için izin verdim.
+- Bu README'yi ve beyanı gözden geçirdim.
+
+Kullanılan istemlerin bir örneği: "React ve Tailwind ile futbol sahası SVG'si çiz; oyuncuları Pointer Events ile sürüklenebilir yap, formasyon seçilince diz, taktikleri LocalStorage'a adıyla kaydet."
 
 ## Bilinen sınırlar
 
