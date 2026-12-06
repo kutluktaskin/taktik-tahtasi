@@ -71,14 +71,14 @@ Bu proje, Claude (Anthropic) yapay zeka asistanıyla birlikte geliştirildi. Kod
 **Yapay zekanın yaptıkları**
 - Arayüz tasarımını uyguladı: tebeşir tahtası görünümü, gece teması, forma çizimi, ölçüt çubukları, formasyon animasyonu.
 - Kodu tarayıcıda otomatik olarak denedi (sürükleme, kaydetme, yenilemede verinin korunması, ok çizme, tema) ve çıkan hataları düzeltti.
-
+- GitHub reposunu oluşturdum, Pages ve Netlify ayarlarını yaptım ve canlıya alma için izin verdim.
+- 
 **Benim yaptıklarım**
 - Uygulamanın React bileşenlerini, SVG saha çizimini, oyuncu sürükleme mantığını, taktik kaydetme ve karşılaştırma kodunu yazdım.
 - Konuyu seçtim (taktik tahtası) ve uygulamanın ne yapacağına karar verdim.
 - Tasarım yönünü belirledim: ilk sürümde daha sıra dışı bir görünüm istedim, ölçüt grafiğini ve kahverengi arka planı beğenmeyip değiştirttim, pozisyon etiketleri, formasyon animasyonu ve görünüm ayarlarının eklenmesini seçtim.
 - Formasyonlar, pozisyon etiketleri ve taktik ölçütlerinin (hat uzaklığı, takım boyu ve eni, kompaktlık) hesaplarını yazdım.
 - Üretilen sonuçları inceleyip geri bildirim verdim.
-- GitHub reposunu oluşturdum, Pages ve Netlify ayarlarını yaptım ve canlıya alma için izin verdim.
 - README taslağını ve Netlify yayın ayarlarını yaptım.
 
 Kullanılan istemlerin bir örneği: "React ve Tailwind ile futbol sahası SVG'si çiz; oyuncuları Pointer Events ile sürüklenebilir yap, formasyon seçilince diz, taktikleri LocalStorage'a adıyla kaydet."
