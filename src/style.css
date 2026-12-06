@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --color-kagit: #faf8f4;
+  --color-panel: #ffffff;
+  --color-murekkep: #1c1612;
+  --color-soluk: #6e6358;
+  --color-cizgi: #e2dcd0;
+  --color-kahve: #5a3b27;
+  --color-kahve-koyu: #3f2818;
+  --color-kahve-acik: #8a6446;
+  --color-tehlike: #b42318;
+  --color-tahta: #1e2a26;
+  --color-tebesir: #ece8dc;
+  --color-sari: #f3d36b;
+  --color-mavi: #86b8ff;
+  --font-baslik: "Bahnschrift", "Franklin Gothic Medium", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+}
+
+html { color-scheme: light; }
+
+:root[data-tema='koyu'] {
+  color-scheme: dark;
+  --color-kagit: #111315;
+  --color-panel: #1b1e21;
+  --color-murekkep: #eceff1;
+  --color-soluk: #9fa9b1;
+  --color-cizgi: #2e3338;
+  --color-kahve: #a9774c;
+  --color-kahve-koyu: #8f6139;
+  --color-kahve-acik: #c49a6c;
+  --color-tehlike: #f08a80;
+}
+
+body {
+  margin: 0;
+  background: var(--color-kagit);
+  color: var(--color-murekkep);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-kahve);
+  outline-offset: 2px;
+}
+
+.oyuncu { outline: none; cursor: grab; transition: transform 380ms cubic-bezier(.2,.8,.2,1); }
+.surukleme .oyuncu { transition: none; }
+.oyuncu:active { cursor: grabbing; }
+.oyuncu .halka { opacity: 0; }
+.oyuncu:focus-visible .halka { opacity: 1; }
+.oyuncu.secili .halka { opacity: 1; }
+
+@keyframes gel {
+  from { opacity: 0; transform: translateY(45%); }
+  to { opacity: 1; transform: none; }
+}
+.gel { display: inline-block; animation: gel 340ms cubic-bezier(.2, .8, .2, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  .gel { animation: none; }
+}
