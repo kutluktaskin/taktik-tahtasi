@@ -72,7 +72,7 @@ Bu proje, Claude (Anthropic) yapay zeka asistanıyla birlikte geliştirildi. Kod
 - Arayüz tasarımını uyguladı: tebeşir tahtası görünümü, gece teması, forma çizimi, ölçüt çubukları, formasyon animasyonu.
 - Kodu tarayıcıda otomatik olarak denedi (sürükleme, kaydetme, yenilemede verinin korunması, ok çizme, tema) ve çıkan hataları düzeltti.
 - GitHub reposunu oluşturdum, Pages ve Netlify ayarlarını yaptım ve canlıya alma için izin verdim.
-- 
+  
 **Benim yaptıklarım**
 - Uygulamanın React bileşenlerini, SVG saha çizimini, oyuncu sürükleme mantığını, taktik kaydetme ve karşılaştırma kodunu yazdım.
 - Konuyu seçtim (taktik tahtası) ve uygulamanın ne yapacağına karar verdim.
